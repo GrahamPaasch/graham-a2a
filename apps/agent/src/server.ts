@@ -1,14 +1,16 @@
-import Fastify, { FastifyInstance } from "fastify";
+import Fastify from "fastify";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
 import pino from "pino";
-import { jsonrpcRoutes } from "./transport";
-import { cardRoutes } from "./card";
-import { healthRoutes } from "./status";
+import { jsonrpcRoutes } from "./transport.js";
+import { cardRoutes } from "./card.js";
+import { healthRoutes } from "./status.js";
 
-export async function buildServer(): Promise<FastifyInstance> {
+export async function buildServer() {
   const fastify = Fastify({
-    logger: pino({ level: process.env.LOG_LEVEL || "info" }) as any,
+    // Fastify 5 takes a ready-made pino instance as `loggerInstance`; `logger`
+    // only accepts options now.
+    loggerInstance: pino({ level: process.env.LOG_LEVEL || "info" }),
     trustProxy: true,
   });
 
