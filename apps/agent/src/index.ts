@@ -1,4 +1,4 @@
-import { buildServer } from "./server";
+import { buildServer } from "./server.js";
 
 const port = Number(process.env.PORT || process.env.AGENT_PORT || 8787);
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { agentCardSchema } from './schemas';
+import { agentCardSchema } from './schemas.js';
 
 async function main() {
   const chunks: Buffer[] = [];

@@ -2,8 +2,9 @@ const withMDX = require('@next/mdx')({ extension: /\.mdx?$/ });
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Server Actions are enabled by default since Next 15; the old boolean flag
+  // is rejected as invalid config.
   experimental: {
-    serverActions: true,
     mdxRs: true
   },
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],

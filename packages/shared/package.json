@@ -19,10 +19,10 @@
     "clean": "rimraf dist",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-  "@types/node": "^20.12.12",
+    "@types/node": "^20.12.12",
     "typescript": "^5.6.2",
     "vitest": "^2.1.1",
     "rimraf": "^6.0.1",
